@@ -10,4 +10,11 @@ globalThis.FIXES = {
     // $5FA8, unused bytes: ASL, ASL, ADC $8018, ASL, AND #$1E, RTS
     { at: 0x5fa8, was: Array(9).fill(0xff), now: [0x0a, 0x0a, 0x6d, 0x18, 0x80, 0x0a, 0x29, 0x1e, 0x60] },
   ],
+  // Nine lives, then game over. The original starts at 255 and adds one before every level, which
+  // gives 0 on level 1.1 (or garbage if Space skips the addition). The counter has a single digit,
+  // so there is no life per level here: it would show ':' after 9.
+  nineLives: [
+    { at: 0x400d, was: [0xa9, 0xff], now: [0xa9, 0x09] },                         // LDA #9
+    { at: 0x422d, was: [0xee, 0xc8, 0x43], now: [0xea, 0xea, 0xea] },             // no INC $43C8
+  ],
 }

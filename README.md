@@ -23,6 +23,7 @@ Up is a convenience alias: the Agat's own Up key does nothing in this game.
 - `src/main.js`: canvas, sound, keys, clock
 - `tools/shot.mjs`: headless run with key presses and screenshots
 - `test/cpu.mjs`: runs Klaus Dormann's 6502 functional test
+- `test/lives.mjs`: lives counting, original and 9 lives mode
 - `test/levels.mjs`: long runs through the levels, with and without the late-level fix
 - `original/`: files from https://forum.agatcomp.ru/viewtopic.php?id=222
 
@@ -44,6 +45,9 @@ frame, `$C000` reads 0 with no key waiting, unused ports read `$FF`.
   with exactly 1 left ends the game. The byte stored at `$43C8` is 9 and is overwritten with 255 at
   `$400D`, so an earlier version may have started with 9 lives.
 - Esc on the game-over screen leaves through the ROM reset vector. Here it restarts the game.
+
+"9 lives" on the page (`src/fixes.js`, off by default) starts with 9 and drops the extra life per
+level, because the counter has room for one digit only. The ninth death ends the game.
 
 ## The late-level freeze
 

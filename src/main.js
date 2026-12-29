@@ -7,7 +7,6 @@
   const startElement = document.getElementById('start')
   const resetElement = document.getElementById('reset')
   const muteElement = document.getElementById('mute')
-  const fixElement = document.getElementById('fix')
 
   // ---- picture
   const context = screenElement.getContext('2d')
@@ -128,14 +127,20 @@
     muteElement.textContent = `Sound: ${muted ? 'off' : 'on'}`
     muteElement.blur()
   })
-  fixElement.addEventListener('click', () => {
-    const on = agat.patches.length === 0
-    agat.patches = on ? FIXES.lateLevels : []
-    fixElement.textContent = `Late-level fix: ${on ? 'on' : 'off'}`
-    agat.reset()
-    fixElement.blur()
-    start()
-  })
+  const enabled = new Set()
+  for (const element of document.querySelectorAll('[data-fix]')) {
+    const name = element.dataset.fix, label = element.textContent
+    const show = () => { element.textContent = `${label}: ${enabled.has(name) ? 'on' : 'off'}` }
+    show()
+    element.addEventListener('click', () => {
+      if (!enabled.delete(name)) enabled.add(name)
+      show()
+      agat.patches = [...enabled].flatMap(fix => FIXES[fix])
+      agat.reset()
+      element.blur()
+      start()
+    })
+  }
   addEventListener('blur', stop)
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop() })
 })()
