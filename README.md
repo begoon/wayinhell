@@ -10,7 +10,9 @@ hardware the game uses. By default the code is unmodified.
 
 ## Play
 
-Open `docs/index.html`. There is no server, build step or dependency.
+**<https://demin.ws/wayinhell/>** - click the black screen to switch the machine on.
+
+To play offline, open `docs/index.html`. There is no server, build step or dependency.
 
 | Key | Agat code | Action |
 | --- | --- | --- |
@@ -35,7 +37,7 @@ Changing either of the last two restarts the game. The machine also pauses when 
 
 | Path | Contents |
 | --- | --- |
-| `docs/` | the website, ready for GitHub Pages |
+| `docs/` | the website, served by GitHub Pages |
 | `docs/index.html`, `docs/src/main.js` | page, canvas, sound, keys, clock |
 | `docs/src/cpu.js` | NMOS 6502, documented opcodes |
 | `docs/src/agat7.js` | memory, keyboard latch, speaker, video |
@@ -191,5 +193,5 @@ If you are an author of anything here and want it credited differently or remove
 
 ## Publishing
 
-`docs/` can be served by GitHub Pages as it is: Settings, Pages, deploy from branch `main`, folder
-`/docs`.
+GitHub Pages serves `docs/` from branch `main` at <https://demin.ws/wayinhell/>. Every push to `main`
+updates it.
