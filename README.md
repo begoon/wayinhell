@@ -1,7 +1,8 @@
 # Way in Hell
 
 "Way in Hell" is a game for the Agat-7, a Soviet 6502 computer. You steer a ship with a lot of
-inertia and little fuel through a maze, and touch down on its landing pads. The author is unknown;
+inertia and little fuel through a maze, refuel on the pads along the way, and touch down on the finish
+pad. The author is unknown;
 [agatcomp.ru](https://agatcomp.ru/agat/Software/Game/Lost2/Wayinhell.shtml) is looking for them.
 
 This repository runs the original machine code in the browser, on a small emulator of the Agat-7
@@ -129,8 +130,13 @@ appear in circle 2.
 | `$805B-$805D` | key codes for engine, left, right |
 | `$8077`, `$8078` | fuel |
 
-Each key press puts six commands in the queue. Steering only ever adds to one of the four speeds, and
-the ship moves by the differences. With no command, the ship falls.
+An engine key press puts eight commands in the queue, a steering key six, in alternate places, so both
+can be queued at once. Every command only ever adds to one of the four speeds, and the ship moves by
+the differences. With no command, the ship falls.
+
+Hitting a wall is not fatal: it burns fuel in proportion to the speed and swaps up with down and left
+with right. The ship is lost when a collision or landing finds the tank empty. Every hundred seconds
+also cost a life.
 
 ## Quirks of the original
 
