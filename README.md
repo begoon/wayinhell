@@ -169,6 +169,20 @@ planned after 4.4 is unknown.
 - The sound was checked by measurement only, not against a recording of a real Agat.
 - Undocumented 6502 opcodes and Agat interrupts are not emulated. The game uses neither.
 
+## Credits and rights
+
+The game belongs to its author, who is unknown. The disk images also contain other games, which belong
+to their own authors. These files are kept here to preserve the game and to let anyone check how it was
+recovered.
+
+Thanks to the members of the [agatcomp.ru forum](https://forum.agatcomp.ru/viewtopic.php?id=222):
+
+- Voldemar0 for the disk images in `fr.rar` and the cheat version, `00010 - no fuel, slow.fil`
+- avivanov76 for `PATCHED_FR.zip`, the level 2.1 picture and the first analysis of the code
+- sintech for the captures from real Agats
+
+If you are an author of anything here and want it credited differently or removed, please open an issue.
+
 ## Publishing
 
 `docs/` can be served by GitHub Pages as it is: Settings, Pages, deploy from branch `main`, folder
