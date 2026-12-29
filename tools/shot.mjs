@@ -3,9 +3,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
-import '../src/cpu.js'
-import '../src/agat7.js'
-import '../src/program.js'
+import '../docs/src/cpu.js'
+import '../docs/src/agat7.js'
+import '../docs/src/program.js'
 
 export function png(frame) {
   const raw = Buffer.alloc(33 * 256)

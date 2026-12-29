@@ -4,10 +4,10 @@
 import { execFile } from 'node:child_process'
 import os from 'node:os'
 import { promisify } from 'node:util'
-import '../src/cpu.js'
-import '../src/agat7.js'
-import '../src/program.js'
-import '../src/fixes.js'
+import '../docs/src/cpu.js'
+import '../docs/src/agat7.js'
+import '../docs/src/program.js'
+import '../docs/src/fixes.js'
 
 const LEVELS = 68, PLAY = 12, FROZEN = 60
 

@@ -1,9 +1,9 @@
 // Checks the lives counter. Deaths take the game's own path at $4185, level completion the one at $41F5.
 import assert from 'node:assert/strict'
-import '../src/cpu.js'
-import '../src/agat7.js'
-import '../src/program.js'
-import '../src/fixes.js'
+import '../docs/src/cpu.js'
+import '../docs/src/agat7.js'
+import '../docs/src/program.js'
+import '../docs/src/fixes.js'
 
 const HZ = Agat7.CPU_HZ, LOOP = 0x40ac, GAME_OVER = 0x41cc, PROMPT = 0x423c
 
