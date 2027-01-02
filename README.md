@@ -14,7 +14,8 @@ hardware the game uses. By default the code is unmodified.
 
 [Discuss on the zx-pk.ru forum](https://zx-pk.ru/threads/36957-way-in-hell-originalnaya-igra-s-agata-7-v-brauzere.html) (in Russian).
 
-Also announced in the [Agat games thread](https://zx-pk.ru/threads/33409-igry.html?p=1234326#post1234326) on zx-pk.ru (in Russian).
+Also announced in the [Agat games thread](https://zx-pk.ru/threads/33409-igry.html?p=1234326#post1234326) on zx-pk.ru and on
+[nedopc.org](http://www.nedopc.org/forum/viewtopic.php?t=25306) (in Russian).
 
 To play offline, open `docs/index.html`. There is no server, build step or dependency.
 
